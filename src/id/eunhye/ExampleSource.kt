@@ -9,6 +9,8 @@ import eu.kanade.tachiyomi.network.GET
 import okhttp3.Request
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
+import eu.kanade.tachiyomi.animesource.model.Hoster
+import okhttp3.Response
 
 class ExampleSource : ParsedAnimeHttpSource() {
 
@@ -76,4 +78,7 @@ class ExampleSource : ParsedAnimeHttpSource() {
     }
 
     override fun videoUrlParse(document: Document): String = throw UnsupportedOperationException()
+    override fun hosterListParse(response: Response): List<Hoster> {
+    return emptyList()
+}
 }
