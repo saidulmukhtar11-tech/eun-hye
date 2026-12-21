@@ -26,6 +26,26 @@ android {
         ]
     }
 
+    signingConfigs {
+        custom {
+            def ksFile = rootProject.file("eunhye.jks")
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (rootProject.file("eunhye.jks").exists()) {
+                signingConfig signingConfigs.custom
+            }
+        }
+    }
+
     sourceSets {
         main {
             manifest.srcFile 'AndroidManifest.xml'
