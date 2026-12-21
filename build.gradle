@@ -42,3 +42,9 @@ android {
         jvmTarget = '17'
     }
 }
+
+dependencies {
+    compileOnly "com.github.aniyomiorg:extensions-lib:16"
+    compileOnly "org.jsoup:jsoup:1.17.2"
+    compileOnly "com.squareup.okhttp3:okhttp:4.12.0"
+}
