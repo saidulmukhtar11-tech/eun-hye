@@ -1,16 +1,15 @@
 package eu.kanade.tachiyomi.animeextension.id.eunhye
 
 import eu.kanade.tachiyomi.animesource.model.AnimeFilterList
+import eu.kanade.tachiyomi.animesource.model.Hoster
 import eu.kanade.tachiyomi.animesource.model.SAnime
 import eu.kanade.tachiyomi.animesource.model.SEpisode
-import eu.kanade.tachiyomi.animesource.model.Video
 import eu.kanade.tachiyomi.animesource.online.ParsedAnimeHttpSource
 import eu.kanade.tachiyomi.network.GET
 import okhttp3.Request
+import okhttp3.Response
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
-import eu.kanade.tachiyomi.animesource.model.Hoster
-import okhttp3.Response
 
 class ExampleSource : ParsedAnimeHttpSource() {
 
@@ -36,7 +35,7 @@ class ExampleSource : ParsedAnimeHttpSource() {
 
     override fun popularAnimeNextPageSelector() = "a.next-page"
 
-    // Daftar terbaru (bisa disamakan dulu)
+    // Daftar terbaru (disamakan dulu)
     override fun latestUpdatesRequest(page: Int) = popularAnimeRequest(page)
     override fun latestUpdatesSelector() = popularAnimeSelector()
     override fun latestUpdatesFromElement(element: Element) = popularAnimeFromElement(element)
@@ -59,6 +58,16 @@ class ExampleSource : ParsedAnimeHttpSource() {
         }
     }
 
+    // Daftar season (wajib di extensions-lib v16)
+    override fun seasonListSelector() = "div.season"
+
+    override fun seasonFromElement(element: Element): SAnime {
+        return SAnime.create().apply {
+            title = element.text()
+            setUrlWithoutDomain(element.select("a").attr("href"))
+        }
+    }
+
     // Daftar episode
     override fun episodeListSelector() = "ul.episode-list li a"
 
@@ -69,16 +78,10 @@ class ExampleSource : ParsedAnimeHttpSource() {
         }
     }
 
-    // Link video (.mp4 / .m3u8)
-    override fun videoListSelector() = "video source"
-
-    override fun videoFromElement(element: Element): Video {
-        val videoUrl = element.attr("src")
-        return Video(videoUrl, "Default", videoUrl)
+    // Hoster / sumber video (pengganti videoListSelector di v16)
+    override fun hosterListParse(response: Response): List<Hoster> {
+        return emptyList()
     }
 
-    override fun videoUrlParse(document: Document): String = throw UnsupportedOperationException()
-    override fun hosterListParse(response: Response): List<Hoster> {
-    return emptyList()
-}
+    override fun videoUrlParse(response: Response): String = throw UnsupportedOperationException()
 }
