@@ -18,7 +18,7 @@ android {
         targetSdk 34
         applicationId "eu.kanade.tachiyomi.animeextension.id.eunhye"
         versionCode extVersionCode
-        versionName "1.0.$extVersionCode"
+        versionName "16.$extVersionCode"
         manifestPlaceholders = [
             appName: "Aniyomi: $extName",
             extClass: extClass,
